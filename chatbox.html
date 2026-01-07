@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chatbox Phạm Huyền tặng Em ❤️</title>
+
+<style>
+body {
+  background: linear-gradient(#ffb6c1, #ffc0cb);
+  font-family: Arial;
+  text-align: center;
+}
+#chatbox {
+  width: 320px;
+  background: white;
+  margin: auto;
+  padding: 10px;
+  border-radius: 15px;
+}
+.message {
+  text-align: left;
+  margin: 5px;
+}
+.bot {
+  color: #ff1493;
+}
+.user {
+  color: #333;
+}
+input {
+  width: 80%;
+  padding: 8px;
+  border-radius: 10px;
+}
+button {
+  padding: 8px;
+  border-radius: 10px;
+  background: hotpink;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>💌 Chatbox của Phạm Huyền dành cho Mai</h2>
+
+<div id="chatbox">
+  <div class="message bot">🤖 Anh: Anh luôn ở đây bên cạnh bé yêu ❤️</div>
+</div>
+
+<input id="input" placeholder="Chào bé yêu hãy nhắn gì đó cho anh đi nè..." />
+<button onclick="send()">Gửi</button>
+
+<script>
+function send() {
+  let text = document.getElementById("input").value;
+  if (text === "") return;
+
+  let chatbox = document.getElementById("chatbox");
+  chatbox.innerHTML += `<div class="message user">👩‍❤️‍👨 Em: ${text}</div>`;
+
+  let reply = "Anh yêu em rất nhiều 💖";
+
+  if (text.includes("nhớ")) reply = "Anh nhớ em đến mất ngủ luôn á 🥺";
+  if (text.includes("yêu")) reply = "Anh yêu em bé ❤️";
+  if (text.includes("buồn")) reply = "Ksao mọi chuyện sẽ ổn thôi anh luôn ở đây với bé lại đây anh sạc pin choa nà 🤗";
+  if (text.includes("ghét")) reply = "Hong nỡ giận em bé đâu thương không hết ấy chớ 😘";
+
+  setTimeout(() => {
+    chatbox.innerHTML += `<div class="message bot">🤖 Anh: ${reply}</div>`;
+    chatbox.scrollTop = chatbox.scrollHeight;
+  }, 500);
+
+  document.getElementById("input").value = "";
+}
+</script>
+
+</body>
+</html>
